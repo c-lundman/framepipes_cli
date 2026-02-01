@@ -17,6 +17,7 @@ dpsort = "datapipes_cli.sort:main"
 dpdrop = "datapipes_cli.drop:main"
 dpquery = "datapipes_cli.query:main"
 dpround = "datapipes_cli.round:main"
+dpsqlread = "datapipes_cli.sqlread:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

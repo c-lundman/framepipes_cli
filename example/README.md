@@ -55,3 +55,9 @@ Round float columns:
 ```bash
 cat example/sales.csv | dpround 1
 ```
+
+Read SQL Server results:
+
+```bash
+cat query.sql | dpsqlread --server HOST --database DB
+```

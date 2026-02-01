@@ -44,6 +44,12 @@ Round float columns:
 cat somedata.csv | dpround 2
 ```
 
+Read SQL Server results:
+
+```bash
+cat query.sql | dpsqlread --server HOST --database DB --user USER --password PASS
+```
+
 ## Notes
 
 - Input must be CSV with header.
