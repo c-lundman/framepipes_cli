@@ -49,3 +49,9 @@ Drop columns:
 ```bash
 cat example/metrics.csv | dpdrop Errors,LatencyMs
 ```
+
+Round float columns:
+
+```bash
+cat example/sales.csv | dpround 1
+```

@@ -38,6 +38,12 @@ Drop columns:
 cat somedata.csv | dpdrop ColA,ColB
 ```
 
+Round float columns:
+
+```bash
+cat somedata.csv | dpround 2
+```
+
 ## Notes
 
 - Input must be CSV with header.

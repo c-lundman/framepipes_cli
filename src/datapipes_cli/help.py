@@ -61,6 +61,7 @@ def _describe(command: str) -> str:
         "dpsort": "sort rows by column(s)",
         "dpdrop": "drop column(s)",
         "dpquery": "filter rows with a query expression",
+        "dpround": "round float columns",
         "dphelp": "list available datapipes-cli commands",
     }
     return descriptions.get(command, "datapipes-cli command")
@@ -74,6 +75,7 @@ def _example(command: str) -> str:
         "dpsort": "cat data.csv | dpsort Time",
         "dpdrop": "cat data.csv | dpdrop ColA,ColB",
         "dpquery": "cat data.csv | dpquery \"Value > 10\"",
+        "dpround": "cat data.csv | dpround 2",
         "dphelp": "dphelp -a",
     }
     return examples.get(command, "")
