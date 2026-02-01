@@ -1,0 +1,19 @@
+[project]
+name = "cl-rollsum"
+version = "0.1.0"
+description = "Pipe-friendly CLI for rolling time-window sums"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Your Name"}]
+dependencies = ["pandas>=2.0.0"]
+
+[project.scripts]
+cl-rollsum = "cl_rollsum.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+addopts = "-q"

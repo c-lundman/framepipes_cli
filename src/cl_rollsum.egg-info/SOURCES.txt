@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+src/cl_rollsum/__init__.py
+src/cl_rollsum/cli.py
+src/cl_rollsum.egg-info/PKG-INFO
+src/cl_rollsum.egg-info/SOURCES.txt
+src/cl_rollsum.egg-info/dependency_links.txt
+src/cl_rollsum.egg-info/entry_points.txt
+src/cl_rollsum.egg-info/requires.txt
+src/cl_rollsum.egg-info/top_level.txt
+tests/test_transform.py
