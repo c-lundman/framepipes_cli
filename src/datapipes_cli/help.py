@@ -58,6 +58,9 @@ def _describe(command: str) -> str:
         "dprolling": "rolling time-window aggregation",
         "dpresample": "resample time-window aggregation",
         "dpgroupby": "groupby aggregation",
+        "dpsort": "sort rows by column(s)",
+        "dpdrop": "drop column(s)",
+        "dpquery": "filter rows with a query expression",
         "dphelp": "list available datapipes-cli commands",
     }
     return descriptions.get(command, "datapipes-cli command")
@@ -68,6 +71,9 @@ def _example(command: str) -> str:
         "dprolling": "cat data.csv | dprolling 60min sum -t Time -v Value",
         "dpresample": "cat data.csv | dpresample 1D max -t Time -v Value",
         "dpgroupby": "cat data.csv | dpgroupby Category sum -v Value",
+        "dpsort": "cat data.csv | dpsort Time",
+        "dpdrop": "cat data.csv | dpdrop ColA,ColB",
+        "dpquery": "cat data.csv | dpquery \"Value > 10\"",
         "dphelp": "dphelp -a",
     }
     return examples.get(command, "")

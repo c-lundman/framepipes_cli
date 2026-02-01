@@ -31,3 +31,21 @@ API usage metrics (resample by day, max across numeric columns):
 ```bash
 cat example/metrics.csv | dpresample 1D max -t DateTime
 ```
+
+Filter rows with a query:
+
+```bash
+cat example/sales.csv | dpquery "Revenue >= 50 and Category == 'B'"
+```
+
+Sort by time descending:
+
+```bash
+cat example/sensors.csv | dpsort Timestamp --desc
+```
+
+Drop columns:
+
+```bash
+cat example/metrics.csv | dpdrop Errors,LatencyMs
+```

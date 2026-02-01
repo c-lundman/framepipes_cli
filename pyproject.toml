@@ -13,6 +13,9 @@ dprolling = "datapipes_cli.rolling:main"
 dphelp = "datapipes_cli.help:main"
 dpgroupby = "datapipes_cli.groupby:main"
 dpresample = "datapipes_cli.resample:main"
+dpsort = "datapipes_cli.sort:main"
+dpdrop = "datapipes_cli.drop:main"
+dpquery = "datapipes_cli.query:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

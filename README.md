@@ -20,6 +20,24 @@ Resample aggregation:
 cat somedata.csv | dpresample 1D max -t Time -v ValueColumn
 ```
 
+Filter rows with a query:
+
+```bash
+cat somedata.csv | dpquery "ValueColumn > 10"
+```
+
+Sort rows:
+
+```bash
+cat somedata.csv | dpsort Time
+```
+
+Drop columns:
+
+```bash
+cat somedata.csv | dpdrop ColA,ColB
+```
+
 ## Notes
 
 - Input must be CSV with header.
