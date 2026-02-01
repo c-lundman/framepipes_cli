@@ -7,8 +7,7 @@ import pandas as pd
 
 from .utils import apply_agg, coerce_numeric, read_csv, select_value_columns
 
-
-def _parse_args(argv: list[str]) -> argparse.Namespace:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dpgroupby",
         description="Read CSV from stdin and output groupby aggregations.",
@@ -40,7 +39,11 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         default=",",
         help="CSV delimiter (default: ,).",
     )
-    return parser.parse_args(argv)
+    return parser
+
+
+def _parse_args(argv: list[str]) -> argparse.Namespace:
+    return build_parser().parse_args(argv)
 
 
 def _transform(

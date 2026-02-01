@@ -3,9 +3,10 @@ from __future__ import annotations
 import argparse
 import sys
 from importlib import metadata
+from importlib import import_module
 
 
-def _parse_args(argv: list[str]) -> argparse.Namespace:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dphelp",
         description="List datapipes-cli commands.",
@@ -16,7 +17,17 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Include entry point targets.",
     )
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "-a",
+        "--all-help",
+        action="store_true",
+        help="Print help for all datapipes-cli commands.",
+    )
+    return parser
+
+
+def _parse_args(argv: list[str]) -> argparse.Namespace:
+    return build_parser().parse_args(argv)
 
 
 def _list_commands() -> list[tuple[str, str]]:
@@ -46,6 +57,20 @@ def _describe(command: str) -> str:
     return descriptions.get(command, "datapipes-cli command")
 
 
+def _load_parser(target: str) -> argparse.ArgumentParser | None:
+    module_path, _, attr = target.partition(":")
+    if not module_path or not attr:
+        return None
+    try:
+        module = import_module(module_path)
+    except Exception:
+        return None
+    build = getattr(module, "build_parser", None)
+    if callable(build):
+        return build()
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv or sys.argv[1:])
     commands = _list_commands()
@@ -53,6 +78,16 @@ def main(argv: list[str] | None = None) -> int:
     if not commands:
         print("dphelp: no datapipes-cli commands found", file=sys.stderr)
         return 2
+
+    if args.all_help:
+        for name, target in commands:
+            parser = _load_parser(target)
+            if parser is None:
+                print(f"{name}: help unavailable", file=sys.stderr)
+                continue
+            print(parser.format_help().rstrip())
+            print()
+        return 0
 
     print("datapipes-cli commands:")
     for name, target in commands:
