@@ -63,6 +63,7 @@ def _describe(command: str) -> str:
         "dpquery": "filter rows with a query expression",
         "dpround": "round float columns",
         "dpsqlread": "read SQL Server query results to CSV",
+        "dpassign": "assign new columns from expressions",
         "dphelp": "list available datapipes-cli commands",
     }
     return descriptions.get(command, "datapipes-cli command")
@@ -78,6 +79,7 @@ def _example(command: str) -> str:
         "dpquery": "cat data.csv | dpquery \"Value > 10\"",
         "dpround": "cat data.csv | dpround 2",
         "dpsqlread": "cat query.sql | dpsqlread --server HOST --database DB",
+        "dpassign": "cat data.csv | dpassign Total=\"Revenue - Discount\"",
         "dphelp": "dphelp -a",
     }
     return examples.get(command, "")

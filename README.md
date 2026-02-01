@@ -50,6 +50,12 @@ Read SQL Server results:
 cat query.sql | dpsqlread --server HOST --database DB --user USER --password PASS
 ```
 
+Assign new columns:
+
+```bash
+cat somedata.csv | dpassign Total="Revenue - Discount" Ratio="Errors / Requests"
+```
+
 SQL Server notes:
 - Requires `sqlalchemy` and `pyodbc` plus a system ODBC driver (e.g., ODBC Driver 18 for SQL Server).
 - You can also pass a full SQLAlchemy URL via `--url`, for example:

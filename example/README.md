@@ -61,3 +61,9 @@ Read SQL Server results:
 ```bash
 cat query.sql | dpsqlread --server HOST --database DB
 ```
+
+Assign new columns:
+
+```bash
+cat example/sales.csv | dpassign Total="Revenue - Discount"
+```
