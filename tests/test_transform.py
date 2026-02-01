@@ -1,6 +1,6 @@
 import pandas as pd
 
-from cl_rollsum.cli import _transform
+from datapipes_cli.rolling import _transform
 
 
 def test_transform_group_resample_roll():
@@ -19,12 +19,13 @@ def test_transform_group_resample_roll():
     out = _transform(
         df,
         datetime_col="Time",
-        values_col="Value",
-        rolling_freq="60s",
-        resample_freq="30s",
+        values=["Value"],
+        window="60s",
+        agg="sum",
+        q=0.5,
     )
 
     assert list(out.columns) == ["Time", "Value"]
-    assert len(out) == 5
+    assert len(out) == 3
     assert out.loc[out["Time"] == pd.Timestamp("2024-01-01 00:00:00"), "Value"].iloc[0] == 3
     assert out.loc[out["Time"] == pd.Timestamp("2024-01-01 00:00:30"), "Value"].iloc[0] == 3

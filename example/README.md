@@ -9,11 +9,5 @@ cat example/sample.csv
 Basic rolling sum:
 
 ```bash
-cat example/sample.csv | cl-rollsum -t Time -v Value -f 60s
-```
-
-With resampling before rolling:
-
-```bash
-cat example/sample.csv | cl-rollsum -t Time -v Value -f 60s -r 30s
+cat example/sample.csv | dprolling 60s sum -t Time -v Value
 ```

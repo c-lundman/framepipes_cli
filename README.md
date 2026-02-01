@@ -1,24 +1,30 @@
-# cl-rollsum
+# datapipes-cli
 
-Pipe-friendly CLI that reads CSV from stdin and outputs a rolling time-window sum.
+Pipe-friendly CLI collection for quick data transformations on CSV streams.
 
 ## Example
 
 ```bash
-cat somedata.csv | cl-rollsum -t Time -v ValueColumn -f 60min
+cat somedata.csv | dprolling 60min sum -t Time -v ValueColumn
 ```
 
-With resampling before rolling:
+Groupby aggregation:
 
 ```bash
-cat somedata.csv | cl-rollsum -t Time -v ValueColumn -f 60min -r 1min
+cat somedata.csv | dpgroupby Category sum -v ValueColumn
+```
+
+Resample aggregation:
+
+```bash
+cat somedata.csv | dpresample 1D max -t Time -v ValueColumn
 ```
 
 ## Notes
 
 - Input must be CSV with header.
-- Output is CSV with two columns: the datetime column and the value column.
-- Missing values in the value column are filled with 0.
+- Output is CSV with the datetime column plus all aggregated numeric columns.
+- Missing values in aggregated columns are filled with 0.
 
 ## Sample data
 

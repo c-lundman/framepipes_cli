@@ -1,5 +1,5 @@
 [project]
-name = "cl-rollsum"
+name = "datapipes-cli"
 version = "0.1.0"
 description = "Pipe-friendly CLI for rolling time-window sums"
 readme = "README.md"
@@ -9,7 +9,10 @@ authors = [{name = "Your Name"}]
 dependencies = ["pandas>=2.0.0"]
 
 [project.scripts]
-cl-rollsum = "cl_rollsum.cli:main"
+dprolling = "datapipes_cli.rolling:main"
+dphelp = "datapipes_cli.help:main"
+dpgroupby = "datapipes_cli.groupby:main"
+dpresample = "datapipes_cli.resample:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
