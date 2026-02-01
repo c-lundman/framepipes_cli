@@ -8,7 +8,10 @@ from .utils import apply_agg, coerce_numeric, read_csv, select_value_columns
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dprolling",
-        description="Read CSV from stdin and output rolling time-window aggregations.",
+        description=(
+            "Read CSV from stdin and output rolling time-window aggregations. "
+            "Example: cat data.csv | dprolling 60min sum -t Time -v Value"
+        ),
     )
     parser.add_argument(
         "window",

@@ -10,7 +10,10 @@ from .utils import apply_agg, coerce_numeric, read_csv, select_value_columns
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dpresample",
-        description="Read CSV from stdin and output resampled time-window aggregations.",
+        description=(
+            "Read CSV from stdin and output resampled time-window aggregations. "
+            "Example: cat data.csv | dpresample 1D max -t Time -v Value"
+        ),
     )
     parser.add_argument(
         "rule",

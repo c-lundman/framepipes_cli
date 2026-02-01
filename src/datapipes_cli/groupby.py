@@ -10,7 +10,10 @@ from .utils import apply_agg, coerce_numeric, read_csv, select_value_columns
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dpgroupby",
-        description="Read CSV from stdin and output groupby aggregations.",
+        description=(
+            "Read CSV from stdin and output groupby aggregations. "
+            "Example: cat data.csv | dpgroupby Category sum -v Value"
+        ),
     )
     parser.add_argument(
         "by",

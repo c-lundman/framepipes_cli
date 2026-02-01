@@ -18,6 +18,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Include entry point targets.",
     )
     parser.add_argument(
+        "-e",
+        "--examples",
+        action="store_true",
+        help="Print quick usage examples for all datapipes-cli commands.",
+    )
+    parser.add_argument(
         "-a",
         "--all-help",
         action="store_true",
@@ -57,6 +63,16 @@ def _describe(command: str) -> str:
     return descriptions.get(command, "datapipes-cli command")
 
 
+def _example(command: str) -> str:
+    examples = {
+        "dprolling": "cat data.csv | dprolling 60min sum -t Time -v Value",
+        "dpresample": "cat data.csv | dpresample 1D max -t Time -v Value",
+        "dpgroupby": "cat data.csv | dpgroupby Category sum -v Value",
+        "dphelp": "dphelp -a",
+    }
+    return examples.get(command, "")
+
+
 def _load_parser(target: str) -> argparse.ArgumentParser | None:
     module_path, _, attr = target.partition(":")
     if not module_path or not attr:
@@ -78,6 +94,16 @@ def main(argv: list[str] | None = None) -> int:
     if not commands:
         print("dphelp: no datapipes-cli commands found", file=sys.stderr)
         return 2
+
+    if args.examples:
+        for name, _ in commands:
+            if name == "dphelp":
+                continue
+            example = _example(name)
+            if not example:
+                continue
+            print(f"{name}\t{example}")
+        return 0
 
     if args.all_help:
         first = True
