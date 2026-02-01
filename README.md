@@ -50,6 +50,11 @@ Read SQL Server results:
 cat query.sql | dpsqlread --server HOST --database DB --user USER --password PASS
 ```
 
+SQL Server notes:
+- Requires `sqlalchemy` and `pyodbc` plus a system ODBC driver (e.g., ODBC Driver 18 for SQL Server).
+- You can also pass a full SQLAlchemy URL via `--url`, for example:
+  `mssql+pyodbc:///?odbc_connect=DRIVER%3D%7BODBC+Driver+18+for+SQL+Server%7D%3BSERVER%3DHOST%3BDATABASE%3DDB%3BTrusted_Connection%3Dyes`
+
 ## Notes
 
 - Input must be CSV with header.
