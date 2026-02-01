@@ -80,11 +80,17 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.all_help:
+        first = True
         for name, target in commands:
+            if name == "dphelp":
+                continue
             parser = _load_parser(target)
             if parser is None:
                 print(f"{name}: help unavailable", file=sys.stderr)
                 continue
+            if not first:
+                print("=" * 72)
+            first = False
             print(parser.format_help().rstrip())
             print()
         return 0
