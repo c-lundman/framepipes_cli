@@ -1,6 +1,6 @@
 import pandas as pd
 
-from datapipes_cli.rolling import _transform
+from framepipes_cli.rolling import _transform
 
 
 def test_transform_group_resample_roll():

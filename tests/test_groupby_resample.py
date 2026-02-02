@@ -1,7 +1,7 @@
 import pandas as pd
 
-from datapipes_cli.groupby import _transform as groupby_transform
-from datapipes_cli.resample import _transform as resample_transform
+from framepipes_cli.groupby import _transform as groupby_transform
+from framepipes_cli.resample import _transform as resample_transform
 
 
 def test_groupby_sum_all_numeric():

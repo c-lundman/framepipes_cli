@@ -1,6 +1,6 @@
 import pandas as pd
 
-from datapipes_cli.round import _transform
+from framepipes_cli.round import _transform
 
 
 def test_round_float_columns():

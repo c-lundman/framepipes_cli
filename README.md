@@ -1,59 +1,71 @@
-# datapipes-cli
+# framepipes-cli
 
 Pipe-friendly CLI collection for quick data transformations on CSV streams.
+
+## Install
+
+```bash
+pip install framepipes-cli
+```
+
+To install from a local checkout:
+
+```bash
+pip install -e .[dev]
+```
 
 ## Example
 
 ```bash
-cat somedata.csv | dprolling 60min sum -t Time -v ValueColumn
+cat somedata.csv | fprolling 60min sum -t Time -v ValueColumn
 ```
 
 Groupby aggregation:
 
 ```bash
-cat somedata.csv | dpgroupby Category sum -v ValueColumn
+cat somedata.csv | fpgroupby Category sum -v ValueColumn
 ```
 
 Resample aggregation:
 
 ```bash
-cat somedata.csv | dpresample 1D max -t Time -v ValueColumn
+cat somedata.csv | fpresample 1D max -t Time -v ValueColumn
 ```
 
 Filter rows with a query:
 
 ```bash
-cat somedata.csv | dpquery "ValueColumn > 10"
+cat somedata.csv | fpquery "ValueColumn > 10"
 ```
 
 Sort rows:
 
 ```bash
-cat somedata.csv | dpsort Time
+cat somedata.csv | fpsort Time
 ```
 
 Drop columns:
 
 ```bash
-cat somedata.csv | dpdrop ColA,ColB
+cat somedata.csv | fpdrop ColA,ColB
 ```
 
 Round float columns:
 
 ```bash
-cat somedata.csv | dpround 2
+cat somedata.csv | fpround 2
 ```
 
 Read SQL Server results:
 
 ```bash
-cat query.sql | dpsqlread --server HOST --database DB --user USER --password PASS
+cat query.sql | fpsqlread --server HOST --database DB --user USER --password PASS
 ```
 
 Assign new columns:
 
 ```bash
-cat somedata.csv | dpassign Total="Revenue - Discount" Ratio="Errors / Requests"
+cat somedata.csv | fpassign Total="Revenue - Discount" Ratio="Errors / Requests"
 ```
 
 SQL Server notes:

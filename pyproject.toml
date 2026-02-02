@@ -1,24 +1,27 @@
 [project]
-name = "datapipes-cli"
+name = "framepipes-cli"
 version = "0.1.0"
 description = "Pipe-friendly CLI for rolling time-window sums"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
-authors = [{name = "Your Name"}]
+license = {file = "LICENSE"}
+authors = [{name = "Christoffer Lundman"}]
 dependencies = ["pandas>=2.0.0"]
 
+[project.optional-dependencies]
+dev = ["build>=1.2.0", "twine>=5.0.0", "pytest>=7.0.0"]
+
 [project.scripts]
-dprolling = "datapipes_cli.rolling:main"
-dphelp = "datapipes_cli.help:main"
-dpgroupby = "datapipes_cli.groupby:main"
-dpresample = "datapipes_cli.resample:main"
-dpsort = "datapipes_cli.sort:main"
-dpdrop = "datapipes_cli.drop:main"
-dpquery = "datapipes_cli.query:main"
-dpround = "datapipes_cli.round:main"
-dpsqlread = "datapipes_cli.sqlread:main"
-dpassign = "datapipes_cli.assign:main"
+fprolling = "framepipes_cli.rolling:main"
+fphelp = "framepipes_cli.help:main"
+fpgroupby = "framepipes_cli.groupby:main"
+fpresample = "framepipes_cli.resample:main"
+fpsort = "framepipes_cli.sort:main"
+fpdrop = "framepipes_cli.drop:main"
+fpquery = "framepipes_cli.query:main"
+fpround = "framepipes_cli.round:main"
+fpsqlread = "framepipes_cli.sqlread:main"
+fpassign = "framepipes_cli.assign:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

@@ -1,6 +1,6 @@
 import pytest
 
-from datapipes_cli import sqlread
+from framepipes_cli import sqlread
 
 
 def test_build_url_trusted_default():

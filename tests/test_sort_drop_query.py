@@ -1,8 +1,8 @@
 import pandas as pd
 
-from datapipes_cli.drop import _transform as drop_transform
-from datapipes_cli.query import _transform as query_transform
-from datapipes_cli.sort import _transform as sort_transform
+from framepipes_cli.drop import _transform as drop_transform
+from framepipes_cli.query import _transform as query_transform
+from framepipes_cli.sort import _transform as sort_transform
 
 
 def test_drop_columns():

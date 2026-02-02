@@ -1,6 +1,6 @@
 import pandas as pd
 
-from datapipes_cli.assign import _parse_assignments, _transform
+from framepipes_cli.assign import _parse_assignments, _transform
 
 
 def test_parse_assignments():
